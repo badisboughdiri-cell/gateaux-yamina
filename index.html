@@ -19,607 +19,104 @@
   --muted:#887a73;
   --line:#eee2d8;
 }
-
 *{box-sizing:border-box}
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:80px;
-}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--dark);
-  font-family:"DM Sans",sans-serif;
-}
-
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:"DM Sans",sans-serif}
 body.cart-open{overflow:hidden}
-
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-
-.wrap{
-  width:min(1100px,calc(100% - 28px));
-  margin:auto;
-}
-
-.topbar{
-  background:#49332f;
-  color:#f9eae1;
-  text-align:center;
-  padding:9px 8px;
-  font-size:10px;
-}
-
-header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#fffdfaf2;
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-
-.nav{
-  min-height:66px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
-
-.logo{
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  background:var(--rose);
-  color:white;
-  display:grid;
-  place-items:center;
-  font:700 23px Georgia;
-}
-
-.brand-name{
-  font:700 18px "Playfair Display",serif;
-}
-
-.brand-sub{
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-}
-
-.cart-btn{
-  background:var(--rose);
-  color:white;
-  border:0;
-  border-radius:30px;
-  padding:10px 14px;
-  font-size:12px;
-  font-weight:700;
-}
-
-.cart-count{
-  background:white;
-  color:var(--rose);
-  border-radius:50%;
-  display:inline-grid;
-  place-items:center;
-  min-width:21px;
-  height:21px;
-  margin-left:5px;
-  padding:0 5px;
-}
+.wrap{width:min(1100px,calc(100% - 28px));margin:auto}
+.topbar{background:#49332f;color:#f9eae1;text-align:center;padding:9px 8px;font-size:10px}
+header{position:sticky;top:0;z-index:20;background:#fffdfaf2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--rose);color:white;display:grid;place-items:center;font:700 23px Georgia}
+.brand-name{font:700 18px "Playfair Display",serif}
+.brand-sub{color:var(--muted);font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+.cart-btn{background:var(--rose);color:white;border:0;border-radius:30px;padding:10px 14px;font-size:12px;font-weight:700}
+.cart-count{background:white;color:var(--rose);border-radius:50%;display:inline-grid;place-items:center;min-width:21px;height:21px;margin-left:5px;padding:0 5px}
 
 /* HERO */
-
 .hero{padding:17px 0 12px}
-
-.hero-card{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  background:#f1dfd4;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.hero-copy{
-  padding:38px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
-}
-
-.eyebrow{
-  color:var(--rose);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1.7px;
-  text-transform:uppercase;
-}
-
-.hero h1{
-  font:700 clamp(32px,5vw,54px)/1.15 "Playfair Display",serif;
-  margin:14px 0;
-}
-
-.hero p{
-  color:#735e56;
-  font-size:13px;
-  line-height:1.8;
-  margin:0 0 20px;
-}
-
-.primary{
-  background:var(--rose);
-  color:white;
-  border:0;
-  border-radius:30px;
-  padding:12px 18px;
-  font-size:11px;
-  font-weight:800;
-  display:inline-block;
-}
-
-.hero-art{
-  min-height:300px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(145deg,#d9b7a4,#bd8f7e);
-}
-
-.cake{
-  width:190px;
-  height:190px;
-  border-radius:50%;
-  background:#f9eee4;
-  display:grid;
-  place-items:center;
-  box-shadow:0 15px 35px #70473b33;
-  position:relative;
-  font:700 21px "Playfair Display",serif;
-  color:#754b40;
-}
-
-.cake:before{
-  content:"";
-  position:absolute;
-  width:65%;
-  height:35%;
-  top:35%;
-  border-radius:50% 50% 15% 15%;
-  background:linear-gradient(#f9d9d0 0 22%,#fff3df 23% 72%,#c58a64 73%);
-  box-shadow:0 12px 0 #9f654d;
-}
-
-.cake span{
-  position:relative;
-  z-index:1;
-  margin-top:35px;
-}
+.hero-card{display:grid;grid-template-columns:1fr 1fr;background:#f1dfd4;border-radius:20px;overflow:hidden}
+.hero-copy{padding:38px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.eyebrow{color:var(--rose);font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+.hero h1{font:700 clamp(32px,5vw,54px)/1.15 "Playfair Display",serif;margin:14px 0}
+.hero p{color:#735e56;font-size:13px;line-height:1.8;margin:0 0 20px}
+.primary{background:var(--rose);color:white;border:0;border-radius:30px;padding:12px 18px;font-size:11px;font-weight:800;display:inline-block}
+.hero-art{min-height:300px;display:grid;place-items:center;background:linear-gradient(145deg,#d9b7a4,#bd8f7e)}
+.cake{width:190px;height:190px;border-radius:50%;background:#f9eee4;display:grid;place-items:center;box-shadow:0 15px 35px #70473b33;position:relative;font:700 21px "Playfair Display",serif;color:#754b40}
+.cake:before{content:"";position:absolute;width:65%;height:35%;top:35%;border-radius:50% 50% 15% 15%;background:linear-gradient(#f9d9d0 0 22%,#fff3df 23% 72%,#c58a64 73%);box-shadow:0 12px 0 #9f654d}
+.cake span{position:relative;z-index:1;margin-top:35px}
 
 /* FEATURES */
-
-.features{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  padding:14px 0 22px;
-}
-
-.feature{
-  background:var(--white);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:13px 6px;
-  text-align:center;
-}
-
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 0 22px}
+.feature{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:13px 6px;text-align:center}
 .feature-icon{font-size:21px}
-
-.feature b{
-  display:block;
-  font-size:11px;
-  margin:4px 0;
-}
-
-.feature small{
-  color:var(--muted);
-  font-size:9px;
-}
+.feature b{display:block;font-size:11px;margin:4px 0}
+.feature small{color:var(--muted);font-size:9px}
 
 /* SHOP */
-
 .section{padding:24px 0}
-
-.section-head{
-  text-align:center;
-  margin-bottom:20px;
-}
-
-.section h2{
-  font:700 29px "Playfair Display",serif;
-  margin:8px 0;
-}
-
-.section-head p{
-  color:var(--muted);
-  font-size:12px;
-}
-
-.shop-tools{
-  display:flex;
-  gap:8px;
-  margin:18px 0 13px;
-}
-
+.section-head{text-align:center;margin-bottom:20px}
+.section h2{font:700 29px "Playfair Display",serif;margin:8px 0}
+.section-head p{color:var(--muted);font-size:12px}
+.shop-tools{display:flex;gap:8px;margin:18px 0 13px}
 .search{flex:1;min-width:0}
-
-.search input{
-  width:100%;
-  padding:12px 14px;
-  border:1px solid var(--line);
-  border-radius:25px;
-  background:white;
-  outline:none;
-  font-size:12px;
-}
-
-.sort{
-  border:1px solid var(--line);
-  border-radius:25px;
-  padding:9px;
-  background:white;
-  font-size:11px;
-  max-width:125px;
-}
-
-.filters{
-  display:flex;
-  gap:7px;
-  overflow-x:auto;
-  padding-bottom:13px;
-  scrollbar-width:none;
-}
-
+.search input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:25px;background:white;outline:none;font-size:12px}
+.sort{border:1px solid var(--line);border-radius:25px;padding:9px;background:white;font-size:11px;max-width:125px}
+.filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:13px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
-
-.filter-btn{
-  white-space:nowrap;
-  border:1px solid var(--line);
-  background:white;
-  color:var(--muted);
-  border-radius:25px;
-  padding:9px 13px;
-  font-size:10px;
-}
-
-.filter-btn.active{
-  background:var(--rose);
-  color:white;
-  border-color:var(--rose);
-}
-
-.products{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-}
-
-.product{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:15px;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-}
-
-.product-visual{
-  height:150px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(145deg,#f4e3d9,#ead0c2);
-}
-
-.product-visual span{
-  font-size:62px;
-  filter:drop-shadow(0 5px 5px #51372b22);
-}
-
-.product-info{
-  padding:12px;
-  display:flex;
-  flex-direction:column;
-  flex:1;
-  gap:6px;
-}
-
-.product-category{
-  color:var(--gold);
-  font-size:9px;
-  font-weight:800;
-  text-transform:uppercase;
-}
-
-.product h3{
-  font:700 15px "Playfair Display",serif;
-  margin:0;
-}
-
-.product-desc{
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.6;
-  min-height:31px;
-}
-
-.product-bottom{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:5px;
-  margin-top:auto;
-  padding-top:8px;
-  border-top:1px solid var(--line);
-}
-
-.price{
-  color:var(--rose);
-  font-weight:800;
-  font-size:12px;
-}
-
-.add-btn{
-  border:0;
-  background:var(--rose-light);
-  color:var(--rose);
-  border-radius:20px;
-  padding:9px 11px;
-  font-size:10px;
-  font-weight:800;
-}
-
+.filter-btn{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--muted);border-radius:25px;padding:9px 13px;font-size:10px}
+.filter-btn.active{background:var(--rose);color:white;border-color:var(--rose)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.product{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.product-visual{height:150px;display:grid;place-items:center;background:linear-gradient(145deg,#f4e3d9,#ead0c2)}
+.product-visual span{font-size:62px;filter:drop-shadow(0 5px 5px #51372b22)}
+.product-info{padding:12px;display:flex;flex-direction:column;flex:1;gap:6px}
+.product-category{color:var(--gold);font-size:9px;font-weight:800;text-transform:uppercase}
+.product h3{font:700 15px "Playfair Display",serif;margin:0}
+.product-desc{color:var(--muted);font-size:10px;line-height:1.6;min-height:31px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.price{color:var(--rose);font-weight:800;font-size:12px}
+.add-btn{border:0;background:var(--rose-light);color:var(--rose);border-radius:20px;padding:9px 11px;font-size:10px;font-weight:800}
 .add-btn:active{transform:scale(.96)}
-
-.empty-message{
-  grid-column:1/-1;
-  text-align:center;
-  padding:30px 10px;
-  color:var(--muted);
-  font-size:13px;
-}
+.empty-message{grid-column:1/-1;text-align:center;padding:30px 10px;color:var(--muted);font-size:13px}
 
 /* ABOUT */
+.about{background:#f2e5dc;border-radius:20px;padding:25px 20px;text-align:center}
+.about p{max-width:600px;margin:10px auto;color:#725d54;font-size:12px;line-height:1.9}
+footer{background:#49332f;color:white;text-align:center;padding:25px 12px;margin-top:25px}
+footer p{color:#d7c1b5;font-size:10px}
 
-.about{
-  background:#f2e5dc;
-  border-radius:20px;
-  padding:25px 20px;
-  text-align:center;
-}
-
-.about p{
-  max-width:600px;
-  margin:10px auto;
-  color:#725d54;
-  font-size:12px;
-  line-height:1.9;
-}
-
-footer{
-  background:#49332f;
-  color:white;
-  text-align:center;
-  padding:25px 12px;
-  margin-top:25px;
-}
-
-footer p{
-  color:#d7c1b5;
-  font-size:10px;
-}
-
-/* CART OVERLAY */
-
-.overlay{
-  position:fixed;
-  inset:0;
-  background:#24171399;
-  z-index:40;
-  opacity:0;
-  visibility:hidden;
-  transition:opacity .25s,visibility .25s;
-}
-
-.overlay.show{
-  opacity:1;
-  visibility:visible;
-}
-
-/* CART DRAWER */
-
-.drawer{
-  position:fixed;
-  top:0;
-  right:0;
-  z-index:41;
-  width:min(420px,100%);
-  height:100%;
-  height:100dvh;
-  background:var(--white);
-  transform:translateX(105%);
-  transition:transform .3s ease;
-  display:flex;
-  flex-direction:column;
-  box-shadow:-10px 0 35px #24171320;
-  visibility:hidden;
-}
-
-.drawer.show{
-  transform:translateX(0);
-  visibility:visible;
-}
-
-.drawer-head{
-  padding:17px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.drawer-head h2{
-  font:700 22px "Playfair Display",serif;
-  margin:0;
-}
-
-.close{
-  border:0;
-  background:var(--rose-light);
-  color:var(--rose);
-  border-radius:50%;
-  width:37px;
-  height:37px;
-  font-size:21px;
-}
-
-.cart-items{
-  padding:14px;
-  overflow-y:auto;
-  flex:1;
-}
-
-.empty-cart{
-  text-align:center;
-  color:var(--muted);
-  padding:45px 10px;
-  font-size:13px;
-  line-height:1.8;
-}
-
-.cart-item{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:9px;
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.cart-item-info strong{
-  display:block;
-  font:700 14px "Playfair Display",serif;
-}
-
-.cart-item-info small{
-  display:block;
-  color:var(--rose);
-  font-size:10px;
-  margin-top:5px;
-}
-
-.quantity-controls{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-top:9px;
-}
-
-.quantity-controls button{
-  border:1px solid var(--line);
-  background:white;
-  color:var(--rose);
-  border-radius:50%;
-  width:29px;
-  height:29px;
-  font-size:16px;
-}
-
-.cart-item-right{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  justify-content:space-between;
-  font-size:12px;
-  gap:8px;
-}
-
-.remove-item{
-  border:0;
-  background:none;
-  color:#a45a5a;
-  font-size:19px;
-}
-
-.cart-foot{
-  padding:17px;
-  border-top:1px solid var(--line);
-  background:white;
-}
-
-.total-line{
-  display:flex;
-  justify-content:space-between;
-  font-weight:800;
-  font-size:14px;
-  margin-bottom:13px;
-}
-
-.checkout{
-  width:100%;
-  border-radius:9px;
-  padding:14px;
-  font-size:12px;
-}
-
-.cart-note{
-  color:var(--muted);
-  font-size:9px;
-  line-height:1.6;
-  margin-top:9px;
-  text-align:center;
-}
+/* CART */
+.overlay{position:fixed;inset:0;background:#24171399;z-index:40;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.overlay.show{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;z-index:41;width:min(420px,100%);height:100%;height:100dvh;background:var(--white);transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:-10px 0 35px #24171320;visibility:hidden}
+.drawer.show{transform:translateX(0);visibility:visible}
+.drawer-head{padding:17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer-head h2{font:700 22px "Playfair Display",serif;margin:0}
+.close{border:0;background:var(--rose-light);color:var(--rose);border-radius:50%;width:37px;height:37px;font-size:21px}
+.cart-items{padding:14px;overflow-y:auto;flex:1}
+.empty-cart{text-align:center;color:var(--muted);padding:45px 10px;font-size:13px;line-height:1.8}
+.cart-item{display:grid;grid-template-columns:1fr auto;gap:9px;padding:13px 0;border-bottom:1px solid var(--line)}
+.cart-item-info strong{display:block;font:700 14px "Playfair Display",serif}
+.cart-item-info small{display:block;color:var(--rose);font-size:10px;margin-top:5px}
+.quantity-controls{display:flex;align-items:center;gap:10px;margin-top:9px}
+.quantity-controls button{border:1px solid var(--line);background:white;color:var(--rose);border-radius:50%;width:29px;height:29px;font-size:16px}
+.cart-item-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;font-size:12px;gap:8px}
+.remove-item{border:0;background:none;color:#a45a5a;font-size:19px}
+.cart-foot{padding:17px;border-top:1px solid var(--line);background:white}
+.total-line{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:13px}
+.checkout{width:100%;border-radius:9px;padding:14px;font-size:12px}
+.cart-note{color:var(--muted);font-size:9px;line-height:1.6;margin-top:9px;text-align:center}
 
 /* TOAST */
-
-.toast{
-  position:fixed;
-  z-index:60;
-  bottom:20px;
-  left:50%;
-  transform:translate(-50%,20px);
-  background:#49332f;
-  color:white;
-  padding:12px 18px;
-  border-radius:30px;
-  font-size:11px;
-  opacity:0;
-  visibility:hidden;
-  transition:.2s;
-  text-align:center;
-  width:max-content;
-  max-width:90%;
-}
-
-.toast.show{
-  opacity:1;
-  visibility:visible;
-  transform:translate(-50%,0);
-}
+.toast{position:fixed;z-index:60;bottom:20px;left:50%;transform:translate(-50%,20px);background:#49332f;color:white;padding:12px 18px;border-radius:30px;font-size:11px;opacity:0;visibility:hidden;transition:.2s;text-align:center;width:max-content;max-width:90%}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
 /* SMALL PHONE */
-
 @media(max-width:700px){
   .hero-card{grid-template-columns:1fr}
   .hero-copy{padding:25px 20px}
@@ -627,10 +124,7 @@ footer p{
   .hero p{font-size:12px}
   .hero-art{min-height:185px}
   .cake{width:145px;height:145px;font-size:17px}
-  .products{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:9px;
-  }
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .product-visual{height:115px}
   .product-visual span{font-size:52px}
   .product-info{padding:9px}
@@ -640,7 +134,6 @@ footer p{
   .add-btn{padding:8px;font-size:9px}
   .section h2{font-size:25px}
 }
-
 @media(max-width:360px){
   .wrap{width:calc(100% - 20px)}
   .brand-name{font-size:16px}
@@ -672,7 +165,6 @@ footer p{
         <span class="brand-sub">Pâtisserie maison</span>
       </span>
     </a>
-
     <button class="cart-btn" id="openCart" type="button">
       Panier <span class="cart-count" id="cartCount">0</span>
     </button>
@@ -680,23 +172,16 @@ footer p{
 </header>
 
 <main>
-
 <section class="hero wrap" id="accueil">
   <div class="hero-card">
     <div class="hero-copy">
       <span class="eyebrow">La douceur du fait maison</span>
       <h1>Un peu de douceur dans chaque bouchée.</h1>
-      <p>
-        Découvrez nos gâteaux préparés avec soin,
-        des recettes généreuses et beaucoup d'amour.
-      </p>
+      <p>Découvrez nos gâteaux préparés avec soin, des recettes généreuses et beaucoup d'amour.</p>
       <a class="primary" href="#boutique">Découvrir la boutique →</a>
     </div>
-
     <div class="hero-art">
-      <div class="cake">
-        <span>Yamina<br>fait maison</span>
-      </div>
+      <div class="cake"><span>Yamina<br>fait maison</span></div>
     </div>
   </div>
 </section>
@@ -708,13 +193,11 @@ footer p{
       <b>Préparé avec amour</b>
       <small>Fait maison</small>
     </div>
-
     <div class="feature">
       <div class="feature-icon">✧</div>
       <b>Ingrédients choisis</b>
       <small>Qualité et fraîcheur</small>
     </div>
-
     <div class="feature">
       <div class="feature-icon">♧</div>
       <b>Commande facile</b>
@@ -724,22 +207,15 @@ footer p{
 </section>
 
 <section class="wrap section" id="boutique">
-
   <div class="section-head">
     <span class="eyebrow">Notre sélection</span>
     <h2>Nos gourmandises</h2>
     <p>Des douceurs pour toutes vos envies.</p>
   </div>
-
   <div class="shop-tools">
     <div class="search">
-      <input
-        id="searchInput"
-        type="search"
-        placeholder="Rechercher une gourmandise..."
-      >
+      <input id="searchInput" type="search" placeholder="Rechercher une gourmandise...">
     </div>
-
     <select class="sort" id="sortSelect">
       <option value="featured">Sélection</option>
       <option value="low">Prix croissant</option>
@@ -747,25 +223,17 @@ footer p{
       <option value="name">Nom</option>
     </select>
   </div>
-
   <div class="filters" id="filters"></div>
-
   <div class="products" id="products"></div>
-
 </section>
 
 <section class="wrap section" id="histoire">
   <div class="about">
     <span class="eyebrow">Bienvenue chez Yamina</span>
     <h2>Le goût des bons moments</h2>
-    <p>
-      Chaque douceur est préparée avec attention pour accompagner
-      vos fêtes, vos visites et vos petits instants de bonheur.
-      Merci de soutenir la pâtisserie maison.
-    </p>
+    <p>Chaque douceur est préparée avec attention pour accompagner vos fêtes, vos visites et vos petits instants de bonheur. Merci de soutenir la pâtisserie maison.</p>
   </div>
 </section>
-
 </main>
 
 <footer>
@@ -774,34 +242,22 @@ footer p{
   <p>© <span id="year"></span> Gâteaux Yamina</p>
 </footer>
 
-<!-- CART -->
-
 <div class="overlay" id="overlay"></div>
 
 <aside class="drawer" id="drawer" aria-label="Votre panier">
-
   <div class="drawer-head">
     <h2>Votre panier</h2>
     <button class="close" id="closeCart" type="button" aria-label="Fermer">×</button>
   </div>
-
   <div class="cart-items" id="cartItems"></div>
-
   <div class="cart-foot">
     <div class="total-line">
       <span>Total</span>
       <span id="cartTotal">0 DA</span>
     </div>
-
-    <button class="primary checkout" id="checkoutBtn" type="button">
-      Passer la commande
-    </button>
-
-    <div class="cart-note">
-      Les frais de livraison seront confirmés selon votre adresse.
-    </div>
+    <button class="primary checkout" id="checkoutBtn" type="button">Passer la commande</button>
+    <div class="cart-note">Les frais de livraison seront confirmés selon votre adresse.</div>
   </div>
-
 </aside>
 
 <div class="toast" id="toast"></div>
@@ -809,98 +265,28 @@ footer p{
 <script>
 "use strict";
 
-/* Remplacer par le vrai numéro WhatsApp de Yamina.
-   Format : 213555123456, sans + ni espaces. */
-
-const WHATSAPP_NUMBER = "213000000000";
+/* Numéro WhatsApp de Yamina */
+const WHATSAPP_NUMBER = "213770535491";
 
 /* PRODUITS */
-
 const products = [
-  {
-    id:1,
-    name:"Makrout au miel",
-    category:"Traditionnels",
-    price:1400,
-    emoji:"🍯",
-    unit:"Boîte 500 g",
-    description:"Makrout traditionnel au miel."
-  },
-  {
-    id:2,
-    name:"Baklawa aux amandes",
-    category:"Traditionnels",
-    price:2400,
-    emoji:"🥮",
-    unit:"Boîte 500 g",
-    description:"Baklawa aux amandes généreuses."
-  },
-  {
-    id:3,
-    name:"Sablés à la confiture",
-    category:"Biscuits",
-    price:1100,
-    emoji:"🍪",
-    unit:"Boîte 20 pièces",
-    description:"Sablés fondants à la confiture."
-  },
-  {
-    id:4,
-    name:"Tarte aux fruits",
-    category:"Gâteaux",
-    price:1900,
-    emoji:"🍓",
-    unit:"Pièce",
-    description:"Tarte maison aux fruits frais."
-  },
-  {
-    id:5,
-    name:"Gâteau chocolat",
-    category:"Gâteaux",
-    price:4200,
-    emoji:"🍫",
-    unit:"Diamètre 20 cm",
-    description:"Gâteau généreux au chocolat."
-  },
-  {
-    id:6,
-    name:"Cookies maison",
-    category:"Biscuits",
-    price:1000,
-    emoji:"🍪",
-    unit:"Boîte 8 pièces",
-    description:"Cookies faits maison."
-  },
-  {
-    id:7,
-    name:"Plateau de mini salés",
-    category:"Salés",
-    price:2800,
-    emoji:"🥐",
-    unit:"Plateau 25 pièces",
-    description:"Assortiment de mini salés."
-  },
-  {
-    id:8,
-    name:"Assortiment Yamina",
-    category:"Assortiments",
-    price:3200,
-    emoji:"🎁",
-    unit:"Plateau 700 g",
-    description:"Sélection spéciale de la maison."
-  }
+  {id:1,name:"Makrout au miel",category:"Traditionnels",price:1400,emoji:"🍯",unit:"Boîte 500 g",description:"Makrout traditionnel au miel."},
+  {id:2,name:"Baklawa aux amandes",category:"Traditionnels",price:2400,emoji:"🥮",unit:"Boîte 500 g",description:"Baklawa aux amandes généreuses."},
+  {id:3,name:"Sablés à la confiture",category:"Biscuits",price:1100,emoji:"🍪",unit:"Boîte 20 pièces",description:"Sablés fondants à la confiture."},
+  {id:4,name:"Tarte aux fruits",category:"Gâteaux",price:1900,emoji:"🍓",unit:"Pièce",description:"Tarte maison aux fruits frais."},
+  {id:5,name:"Gâteau chocolat",category:"Gâteaux",price:4200,emoji:"🍫",unit:"Diamètre 20 cm",description:"Gâteau généreux au chocolat."},
+  {id:6,name:"Cookies maison",category:"Biscuits",price:1000,emoji:"🍪",unit:"Boîte 8 pièces",description:"Cookies faits maison."},
+  {id:7,name:"Plateau de mini salés",category:"Salés",price:2800,emoji:"🥐",unit:"Plateau 25 pièces",description:"Assortiment de mini salés."},
+  {id:8,name:"Assortiment Yamina",category:"Assortiments",price:3200,emoji:"🎁",unit:"Plateau 700 g",description:"Sélection spéciale de la maison."}
 ];
 
 /* ÉTAT DU PANIER */
-
 let cart = [];
 let activeCategory = "Tous";
 let toastTimer = null;
 
 /* ÉLÉMENTS */
-
 const $ = id => document.getElementById(id);
-
 const productsContainer = $("products");
 const filtersContainer = $("filters");
 const searchInput = $("searchInput");
@@ -913,17 +299,11 @@ function money(value){
 }
 
 /* CATÉGORIES */
-
 function renderFilters(){
-
-  const categories = [
-    "Tous",
-    ...new Set(products.map(product => product.category))
-  ];
+  const categories = ["Tous",...new Set(products.map(product => product.category))];
 
   filtersContainer.innerHTML = categories.map(category => `
-    <button
-      type="button"
+    <button type="button"
       class="filter-btn ${activeCategory === category ? "active" : ""}"
       data-category="${category}">
       ${category === "Tous" ? "Tout voir" : category}
@@ -931,115 +311,67 @@ function renderFilters(){
   `).join("");
 
   filtersContainer.querySelectorAll("[data-category]").forEach(button => {
-
-    button.addEventListener("click", () => {
+    button.addEventListener("click",() => {
       activeCategory = button.dataset.category;
       renderFilters();
       renderProducts();
     });
-
   });
 }
 
 /* AFFICHAGE DES PRODUITS */
-
 function renderProducts(){
-
   const query = searchInput.value.toLowerCase().trim();
 
   let filtered = products.filter(product => {
-
-    const matchesCategory =
-      activeCategory === "Tous" ||
-      product.category === activeCategory;
-
-    const matchesSearch =
-      product.name.toLowerCase().includes(query) ||
+    const matchesCategory = activeCategory === "Tous" || product.category === activeCategory;
+    const matchesSearch = product.name.toLowerCase().includes(query) ||
       product.description.toLowerCase().includes(query);
-
     return matchesCategory && matchesSearch;
   });
 
-  if(sortSelect.value === "low"){
-    filtered.sort((a,b) => a.price - b.price);
-  }
-
-  if(sortSelect.value === "high"){
-    filtered.sort((a,b) => b.price - a.price);
-  }
-
-  if(sortSelect.value === "name"){
-    filtered.sort((a,b) => a.name.localeCompare(b.name));
-  }
+  if(sortSelect.value === "low") filtered.sort((a,b) => a.price - b.price);
+  if(sortSelect.value === "high") filtered.sort((a,b) => b.price - a.price);
+  if(sortSelect.value === "name") filtered.sort((a,b) => a.name.localeCompare(b.name));
 
   if(!filtered.length){
-    productsContainer.innerHTML =
-      '<p class="empty-message">Aucun produit trouvé.</p>';
+    productsContainer.innerHTML = '<p class="empty-message">Aucun produit trouvé.</p>';
     return;
   }
 
   productsContainer.innerHTML = filtered.map(product => `
     <article class="product">
-
-      <div class="product-visual">
-        <span>${product.emoji}</span>
-      </div>
-
+      <div class="product-visual"><span>${product.emoji}</span></div>
       <div class="product-info">
-
         <span class="product-category">${product.category}</span>
-
         <h3>${product.name}</h3>
-
         <div class="product-desc">${product.description}</div>
-
         <div class="product-bottom">
-
           <div>
             <div class="price">${money(product.price)}</div>
-            <small style="color:#887a73;font-size:9px">
-              ${product.unit}
-            </small>
+            <small style="color:#887a73;font-size:9px">${product.unit}</small>
           </div>
-
-          <button
-            type="button"
-            class="add-btn"
-            data-add="${product.id}">
-            Ajouter +
-          </button>
-
+          <button type="button" class="add-btn" data-add="${product.id}">Ajouter +</button>
         </div>
       </div>
     </article>
   `).join("");
 
   productsContainer.querySelectorAll("[data-add]").forEach(button => {
-
-    button.addEventListener("click", () => {
-      addToCart(Number(button.dataset.add));
-    });
-
+    button.addEventListener("click",() => addToCart(Number(button.dataset.add)));
   });
 }
 
 /* AJOUT AU PANIER */
-
 function addToCart(id){
-
   const product = products.find(item => item.id === id);
-
   if(!product) return;
 
   const existing = cart.find(item => item.id === id);
-
   if(existing){
     existing.quantity++;
   }else{
-    cart.push({
-      ...product,
-      quantity:1
-    });
+    cart.push({...product,quantity:1});
   }
 
   renderCart();
@@ -1048,49 +380,33 @@ function addToCart(id){
 }
 
 /* QUANTITÉ */
-
-function changeQuantity(id, change){
-
+function changeQuantity(id,change){
   const item = cart.find(product => product.id === id);
-
   if(!item) return;
 
   item.quantity += change;
-
   if(item.quantity <= 0){
     cart = cart.filter(product => product.id !== id);
   }
-
   renderCart();
 }
 
 /* SUPPRESSION */
-
 function removeFromCart(id){
-
   cart = cart.filter(item => item.id !== id);
-
   renderCart();
   showToast("Produit supprimé");
 }
 
 /* AFFICHAGE PANIER */
-
 function renderCart(){
-
-  const count = cart.reduce(
-    (sum,item) => sum + item.quantity,0
-  );
-
-  const total = cart.reduce(
-    (sum,item) => sum + item.price * item.quantity,0
-  );
+  const count = cart.reduce((sum,item) => sum + item.quantity,0);
+  const total = cart.reduce((sum,item) => sum + item.price * item.quantity,0);
 
   $("cartCount").textContent = count;
   $("cartTotal").textContent = money(total);
 
   if(cart.length === 0){
-
     $("cartItems").innerHTML = `
       <div class="empty-cart">
         ♡<br><br>
@@ -1098,114 +414,66 @@ function renderCart(){
         Choisissez vos douceurs préférées !
       </div>
     `;
-
     return;
   }
 
   $("cartItems").innerHTML = cart.map(item => `
-
     <div class="cart-item">
-
       <div class="cart-item-info">
-
         <strong>${item.emoji} ${item.name}</strong>
-
         <small>${money(item.price)} / ${item.unit}</small>
-
         <div class="quantity-controls">
-
           <button type="button" data-minus="${item.id}">−</button>
-
           <span>${item.quantity}</span>
-
           <button type="button" data-plus="${item.id}">+</button>
-
         </div>
-
       </div>
-
       <div class="cart-item-right">
-
         <strong>${money(item.price * item.quantity)}</strong>
-
-        <button
-          type="button"
-          class="remove-item"
-          data-remove="${item.id}"
-          aria-label="Supprimer">
-          ×
-        </button>
-
+        <button type="button" class="remove-item" data-remove="${item.id}" aria-label="Supprimer">×</button>
       </div>
-
     </div>
-
   `).join("");
 
   $("cartItems").querySelectorAll("[data-minus]").forEach(button => {
-    button.addEventListener("click", () => {
-      changeQuantity(Number(button.dataset.minus),-1);
-    });
+    button.addEventListener("click",() => changeQuantity(Number(button.dataset.minus),-1));
   });
 
   $("cartItems").querySelectorAll("[data-plus]").forEach(button => {
-    button.addEventListener("click", () => {
-      changeQuantity(Number(button.dataset.plus),1);
-    });
+    button.addEventListener("click",() => changeQuantity(Number(button.dataset.plus),1));
   });
 
   $("cartItems").querySelectorAll("[data-remove]").forEach(button => {
-    button.addEventListener("click", () => {
-      removeFromCart(Number(button.dataset.remove));
-    });
+    button.addEventListener("click",() => removeFromCart(Number(button.dataset.remove)));
   });
 }
 
-/* OUVRIR LE PANIER */
-
+/* OUVRIR ET FERMER LE PANIER */
 function openCart(){
-
   overlay.classList.add("show");
   drawer.classList.add("show");
   document.body.classList.add("cart-open");
 }
 
-/* FERMER LE PANIER */
-
 function closeCart(){
-
   overlay.classList.remove("show");
   drawer.classList.remove("show");
   document.body.classList.remove("cart-open");
 }
 
 /* NOTIFICATION */
-
 function showToast(message){
-
   const element = $("toast");
-
   element.textContent = message;
   element.classList.add("show");
-
   clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    element.classList.remove("show");
-  },2200);
+  toastTimer = setTimeout(() => element.classList.remove("show"),2200);
 }
 
 /* COMMANDE WHATSAPP */
-
 function checkout(){
-
   if(cart.length === 0){
     showToast("Votre panier est vide");
-    return;
-  }
-
-  if(WHATSAPP_NUMBER === "213000000000"){
-    showToast("Le numéro WhatsApp doit être configuré.");
     return;
   }
 
@@ -1221,9 +489,7 @@ function checkout(){
   const address = prompt("Votre adresse de livraison :");
   if(!address || !address.trim()) return;
 
-  const total = cart.reduce(
-    (sum,item) => sum + item.price * item.quantity,0
-  );
+  const total = cart.reduce((sum,item) => sum + item.price * item.quantity,0);
 
   const orderLines = cart.map(item =>
     `- ${item.name} x ${item.quantity} : ${money(item.price * item.quantity)}`
@@ -1244,43 +510,28 @@ Adresse : ${address}
 
 Merci de confirmer ma commande.`;
 
-  const url =
-    "https://wa.me/" +
-    WHATSAPP_NUMBER +
-    "?text=" +
-    encodeURIComponent(message);
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
 
   window.open(url,"_blank");
-
 }
 
 /* ÉVÉNEMENTS */
-
 $("openCart").addEventListener("click",openCart);
 $("closeCart").addEventListener("click",closeCart);
 overlay.addEventListener("click",closeCart);
-
 $("checkoutBtn").addEventListener("click",checkout);
-
 searchInput.addEventListener("input",renderProducts);
 sortSelect.addEventListener("change",renderProducts);
 
 document.addEventListener("keydown",event => {
-  if(event.key === "Escape"){
-    closeCart();
-  }
+  if(event.key === "Escape") closeCart();
 });
 
-/* ANNÉE */
-
+/* ANNÉE ET INITIALISATION */
 $("year").textContent = new Date().getFullYear();
-
-/* INITIALISATION */
-
 renderFilters();
 renderProducts();
 renderCart();
-
 </script>
 
 </body>
