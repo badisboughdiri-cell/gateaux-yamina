@@ -1,1 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf5ef">
+<title>YAMINA MANAGER</title>
+<style>
+:root{--bg:#fbf5ef;--card:#fffdfa;--rose:#a84f58;--rose-light:#f5e3e1;--dark:#49332f;--muted:#887a73;--line:#eee2d8;--green:#287a59;--red:#b33b43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(760px,calc(100% - 24px));margin:auto}.top{background:var(--dark);color:#fff;padding:17px 0}.brand{font-weight:800;font-size:20px}.sub{font-size:11px;color:#ead7cf;margin-top:4px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;box-shadow:0 5px 20px #49332f0a}.hidden{display:none!important}h1{font-size:22px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;background:white;padding:12px;color:var(--dark);outline:none}.field textarea{min-height:75px;resize:vertical}.btn{border:0;border-radius:10px;background:var(--rose);color:white;padding:12px 15px;font-weight:700}.btn.secondary{background:var(--rose-light);color:var(--rose)}.btn.danger{background:#f8e5e5;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row .grow{flex:1}.status{font-size:12px;padding:10px;border-radius:9px;background:#f5eee8;margin:10px 0}.status.error{background:#fbe9e9;color:var(--red)}.status.ok{background:#e8f4ed;color:var(--green)}.product{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:white}.product-title{font-weight:800}.price{color:var(--rose);font-weight:800;margin-top:5px}.tag{display:inline-block;font-size:11px;background:#f5eee8;border-radius:20px;padding:5px 8px;margin-top:7px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.actions button{padding:9px 11px;font-size:12px}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center}.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">YAMINA MANAGER</div><div class="sub">Gestion sécurisée de Gâteaux Yamina</div></div></header>
+<main class="wrap">
+<section id="loginPanel" class="panel">
+<h1>Connexion</h1><p class="muted">Connectez-vous avec un compte autorisé par la responsable de la boutique.</p>
+<form id="loginForm">
+<div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required></div>
+<button class="btn" type="submit" id="loginBtn">Se connecter</button>
+</form><div id="loginMessage" class="status hidden"></div>
+<p class="note">Les comptes ne se créent pas depuis cette page. Ils doivent être préparés dans Firebase et autorisés séparément.</p>
+</section>
+
+<section id="appPanel" class="hidden">
+<div class="panel topline"><div><h1>Mes produits</h1><div class="muted" id="signedInAs"></div></div><button class="btn secondary" id="logoutBtn">Déconnexion</button></div>
+<section class="panel">
+<h2 id="formTitle">Ajouter un produit</h2>
+<form id="productForm">
+<input id="productId" type="hidden">
+<div class="field"><label for="name">Nom du produit</label><input id="name" maxlength="100" required placeholder="Ex. Baklawa aux amandes"></div>
+<div class="field"><label for="price">Prix (DA)</label><input id="price" type="number" min="0" step="1" required placeholder="2400"></div>
+<div class="field"><label for="category">Catégorie</label><select id="category" required><option value="">Choisir une catégorie</option><option>Gâteaux traditionnels</option><option>Petits gâteaux</option><option>Gâteaux modernes</option><option>Salés</option><option>Autres gourmandises</option></select></div>
+<div class="field"><label for="description">Description</label><textarea id="description" maxlength="500" placeholder="Description du produit"></textarea></div>
+<div class="field"><label><input id="available" type="checkbox" checked style="width:auto"> Produit visible dans la boutique</label></div>
+<div class="row"><button class="btn grow" type="submit" id="saveBtn">Enregistrer le produit</button><button class="btn secondary hidden" type="button" id="cancelEdit">Annuler</button></div>
+</form><div id="formMessage" class="status hidden"></div>
+</section>
+<section class="panel"><div class="topline"><h2>Catalogue</h2><button class="btn secondary" id="refreshBtn">Actualiser</button></div><div id="productsList" class="muted">Chargement des produits…</div></section>
+</section>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAaxgp_7uCO79lJMeCwrUM4dBS18_F2i8E",
+  authDomain: "amina-management.firebaseapp.com",
+  projectId: "amina-management",
+  storageBucket: "amina-management.firebasestorage.app",
+  messagingSenderId: "15024132444",
+  appId: "1:15024132444:web:5d1fe9994b9af9383e3199",
+  measurementId: "G-GQKBN3JDZT"
+};
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let currentUser=null, products=[];
+function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove("hidden","error","ok");el.classList.add(error?"error":"ok");}
+function clearMessage(id){$(id).classList.add("hidden");}
+function safe(text){return String(text??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(n){return new Intl.NumberFormat("fr-FR").format(n)+" DA";}
+function resetForm(){$("productForm").reset();$("productId").value="";$("available").checked=true;$("formTitle").textContent="Ajouter un produit";$("saveBtn").textContent="Enregistrer le produit";$("cancelEdit").classList.add("hidden");clearMessage("formMessage");}
+function showProducts(){
+ if(!products.length){$("productsList").textContent="Aucun produit enregistré.";return;}
+ $("productsList").innerHTML=products.map(p=>`<article class="product">
+ <div class="product-title">${safe(p.name)}</div><div class="price">${money(p.price)}</div>
+ <div class="muted">${safe(p.category||"Sans catégorie")} · ${safe(p.description||"Sans description")}</div>
+ <span class="tag">${p.available===true?"Visible dans la boutique":"Masqué"}</span>
+ <div class="actions"><button class="btn secondary" data-edit="${safe(p.id)}">Modifier</button><button class="btn secondary" data-toggle="${safe(p.id)}">${p.available===true?"Masquer":"Publier"}</button><button class="btn danger" data-delete="${safe(p.id)}">Supprimer</button></div>
+ </article>`).join("");
+ $("productsList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));
+ $("productsList").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggleProduct(b.dataset.toggle));
+ $("productsList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>removeProduct(b.dataset.delete));
+}
+async function loadProducts(){
+ $("productsList").textContent="Chargement…";
+ try{const snap=await getDocs(query(collection(db,"products"),orderBy("name")));products=snap.docs.map(d=>({id:d.id,...d.data()}));showProducts();}
+ catch(e){console.error(e);$("productsList").textContent="Impossible de lire les produits. Vérifiez que ce compte est autorisé dans les règles Firestore.";}
+}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$("productId").value=p.id;$("name").value=p.name||"";$("price").value=p.price??"";$("category").value=p.category||"";$("description").value=p.description||"";$("available").checked=p.available===true;$("formTitle").textContent="Modifier le produit";$("saveBtn").textContent="Enregistrer les modifications";$("cancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+async function toggleProduct(id){const p=products.find(x=>x.id===id);if(!p)return;try{await updateDoc(doc(db,"products",id),{available:p.available!==true,updatedAt:serverTimestamp()});await loadProducts();}catch(e){console.error(e);alert("Modification refusée. Vérifiez les autorisations Firestore.");}}
+async function removeProduct(id){const p=products.find(x=>x.id===id);if(!p||!confirm(`Supprimer définitivement « ${p.name} » ?`))return;try{await deleteDoc(doc(db,"products",id));await loadProducts();}catch(e){console.error(e);alert("Suppression refusée. Vérifiez les autorisations Firestore.");}}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;clearMessage("loginMessage");try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}catch(err){console.error(err);message("loginMessage","Connexion impossible. Vérifiez l'adresse e-mail, le mot de passe et l'activation Email/Password.",true);}finally{$("loginBtn").disabled=false;}});
+$("logoutBtn").onclick=()=>signOut(auth);
+$("refreshBtn").onclick=loadProducts;
+$("cancelEdit").onclick=resetForm;
+$("productForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentUser)return;
+ const name=$("name").value.trim(),price=Number($("price").value),category=$("category").value,description=$("description").value.trim(),available=$("available").checked;
+ if(!name||!Number.isFinite(price)||price<0||!category){message("formMessage","Vérifiez le nom, le prix et la catégorie.",true);return;}
+ const data={name,price,category,description,available,updatedAt:serverTimestamp()};
+ $("saveBtn").disabled=true;
+ try{const id=$("productId").value;if(id)await updateDoc(doc(db,"products",id),data);else await addDoc(collection(db,"products"),{...data,createdAt:serverTimestamp()});resetForm();message("formMessage",id?"Produit modifié avec succès.":"Produit ajouté avec succès.");await loadProducts();}
+ catch(err){console.error(err);message("formMessage","Enregistrement refusé. Le compte doit être autorisé dans les règles Firestore.",true);}
+ finally{$("saveBtn").disabled=false;}
+});
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ $("loginPanel").classList.toggle("hidden",!!user);
+ $("appPanel").classList.toggle("hidden",!user);
+ if(user){$("signedInAs").textContent=user.email||"Compte connecté";await loadProducts();}
+});
+</script>
+</body>
+</html>
 
