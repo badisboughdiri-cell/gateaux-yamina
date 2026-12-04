@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".*",
+      "**/node_modules/**",
+      "**/README.md",
+      "gateaux_yamina_index (1).html"
+    ],
+    "cleanUrls": true
+  }
+}
