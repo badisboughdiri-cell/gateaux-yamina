@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -31,7 +32,9 @@ header{position:sticky;top:0;z-index:20;background:#fffdfaf2;backdrop-filter:blu
 .sort{border:1px solid var(--line);border-radius:25px;padding:9px;background:white;font-size:11px;max-width:125px}.filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:13px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
 .filter-btn{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--muted);border-radius:25px;padding:9px 13px;font-size:10px}.filter-btn.active{background:var(--rose);color:white;border-color:var(--rose)}
 .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.product{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.product-visual{height:150px;display:grid;place-items:center;background:linear-gradient(145deg,#f4e3d9,#ead0c2)}.product-visual span{font-size:62px;filter:drop-shadow(0 5px 5px #51372b22)}
+.product-visual{height:150px;display:grid;place-items:center;background:linear-gradient(145deg,#f4e3d9,#ead0c2);overflow:hidden}
+.product-visual span{font-size:62px;filter:drop-shadow(0 5px 5px #51372b22)}
+.product-visual img{width:100%;height:100%;object-fit:cover;display:block}
 .product-info{padding:12px;display:flex;flex-direction:column;flex:1;gap:6px}.product-category{color:var(--gold);font-size:9px;font-weight:800;text-transform:uppercase}
 .product h3{font:700 15px "Playfair Display",serif;margin:0}.product-desc{color:var(--muted);font-size:10px;line-height:1.6;min-height:31px}
 .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}.price{color:var(--rose);font-weight:800;font-size:12px}
@@ -186,7 +189,12 @@ function renderProducts(){
  if(sortSelect.value==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name,"fr"));
  if(!filtered.length){productsContainer.innerHTML='<p class="empty-message">Aucun produit trouvé.</p>';return;}
  productsContainer.innerHTML=filtered.map(p=>`
- <article class="product"><div class="product-visual"><span>${visualFor(p)}</span></div>
+ <article class="product">
+ <div class="product-visual">
+ ${p.imageUrl
+   ? `<img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.name)}" loading="lazy">`
+   : `<span>${visualFor(p)}</span>`}
+ </div>
  <div class="product-info"><span class="product-category">${escapeHtml(p.category||"Gourmandise")}</span>
  <h3>${escapeHtml(p.name)}</h3><div class="product-desc">${escapeHtml(p.description||"Préparé avec soin par Gâteaux Yamina.")}</div>
  <div class="product-bottom"><div><div class="price">${money(p.price)}</div><small style="color:#887a73;font-size:9px">${unitFor(p)}</small></div>
